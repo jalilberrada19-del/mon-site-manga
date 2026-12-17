@@ -3,99 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>High School DxD</title>
+<title>High School DxD · Meilleurs Mangas 2027</title>
 
+<!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 
+<!-- Google Fonts : Lilita One (texte) + Reggae One (grands titres) -->
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Reggae+One&display=swap" rel="stylesheet">
+
+<!-- Mon style -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Les couleurs de cette page -->
 <style>
-body { font-family: 'Lilita One', cursive; }
-
-.tilt-card { perspective: 1200px; }
-
-.card-inner {
-    transition: transform 0.2s ease;
-    transform-style: preserve-3d;
-    position: relative;
-}
-
-.holo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 1rem;
-    background: linear-gradient(
-        120deg,
-        rgba(255,255,255,0.4),
-        rgba(255,0,255,0.2),
-        rgba(0,255,255,0.2),
-        rgba(255,255,0,0.2)
-    );
-    mix-blend-mode: screen;
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-.card-glow {
-    box-shadow: 0 0 20px rgba(255,0,255,0.4),
-                0 0 40px rgba(0,255,150,0.3);
-}
+:root { --c1: #ef4444; --c2: #ec4899; }
 </style>
 </head>
 
 <body class="flex flex-col min-h-screen bg-gray-900 text-white">
 
-<header class="bg-gradient-to-r from-red-500 to-pink-500 text-center py-6 text-3xl">
-    High School DxD
+<header class="bg-gradient-to-r from-red-500 to-pink-500 text-center py-6">
+    <span class="titre text-5xl">High School DxD</span>
 </header>
 
-<main class="flex flex-col items-center px-6 py-12 max-w-4xl mx-auto">
+<main class="w-full max-w-5xl mx-auto px-6 py-12">
 
-    <!-- IMAGE ANIMÉE -->
-    <div class="tilt-card w-96 mb-12"
-         x-data
-         @mousemove="
-            const rect = $el.getBoundingClientRect();
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-            const rotateX = ((y / rect.height) - 0.5) * 25;
-            const rotateY = ((x / rect.width) - 0.5) * -25;
-            $el.querySelector('.card-inner').style.transform =
-            `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
-         "
-         @mouseleave="$el.querySelector('.card-inner').style.transform =
-            'rotateX(0deg) rotateY(0deg) scale(1)'">
+    <!-- IMAGE + INFOS -->
+    <section class="grid md:grid-cols-2 gap-12 items-center apparait">
 
-        <div class="card-inner card-glow rounded-2xl relative">
-            <img src="https://furansujapon.com/wp-content/uploads/2020/11/Highschool-DxD-Saison-5-1.jpg"
-                 class="rounded-2xl w-full">
-            <div class="holo absolute inset-0 rounded-2xl"></div>
+        <div class="tilt-card w-full max-w-md mx-auto">
+            <div class="card-inner card-glow rounded-2xl relative">
+                <img src="https://furansujapon.com/wp-content/uploads/2020/11/Highschool-DxD-Saison-5-1.jpg"
+                     alt="High School DxD" class="rounded-2xl w-full">
+                <div class="holo absolute inset-0 rounded-2xl"></div>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 text-lg space-y-3">
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Auteur</span><span class="text-right">Ichiei Ishibumi</span>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Début</span><span class="text-right">2008 (light novel)</span>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Tomes</span><span class="text-right">25 tomes de light novel</span>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Genre</span><span class="text-right">Fantastique, comédie, combats</span>
+            </div>
+
+            <!-- Étoiles pour noter -->
+            <div class="notation pt-3 text-center" data-manga="dxd">
+                <div>
+                    <button class="etoile">★</button><button class="etoile">★</button><button class="etoile">★</button><button class="etoile">★</button><button class="etoile">★</button>
+                </div>
+                <p class="message-note text-gray-400 mt-1"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- L'HISTOIRE -->
+    <h2 class="titre text-5xl texte-degrade text-center mt-20 mb-8 apparait">L'histoire</h2>
+    <div class="text-lg space-y-6 text-gray-200 leading-relaxed max-w-3xl mx-auto apparait">
+        <p>Issei Hyoudou est un lycéen pas très doué, et beaucoup trop obsédé par les filles. Le jour de son tout premier rendez-vous, sa copine se révèle être un ange déchu… et elle le tue.</p>
+        <p>Le lendemain, il se réveille, vivant. C'est Rias Gremory, la fille la plus populaire du lycée, qui l'a ressuscité. En vrai, c'est une démone, et Issei devient un démon à son service.</p>
+        <p>Il découvre qu'il a en lui le Boosted Gear, un gant qui double sa puissance toutes les dix secondes. Entre démons, anges et anges déchus, il va devoir devenir fort pour protéger ses amis.</p>
+    </div>
+
+    <!-- LES PERSOS -->
+    <h2 class="titre text-5xl texte-degrade text-center mt-20 mb-8 apparait">Les persos</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+        <div class="flip apparait">
+            <div class="flip-inner">
+                <div class="flip-face degrade">
+                    <span class="text-5xl">🐉</span>
+                    <span class="titre text-4xl mt-2">Issei</span>
+                    <span class="text-sm opacity-80 mt-1">Clique pour retourner</span>
+                </div>
+                <div class="flip-face flip-dos">
+                    <span class="text-2xl mb-2">Issei</span>
+                    <span class="text-gray-300">Pas le plus malin, mais il se relève à chaque fois.</span>
+                </div>
+            </div>
+        </div>
+        <div class="flip apparait">
+            <div class="flip-inner">
+                <div class="flip-face degrade">
+                    <span class="text-5xl">🌹</span>
+                    <span class="titre text-4xl mt-2">Rias</span>
+                    <span class="text-sm opacity-80 mt-1">Clique pour retourner</span>
+                </div>
+                <div class="flip-face flip-dos">
+                    <span class="text-2xl mb-2">Rias</span>
+                    <span class="text-gray-300">La cheffe du club de recherches occultes, qui est en fait un clan de démons.</span>
+                </div>
+            </div>
+        </div>
+        <div class="flip apparait">
+            <div class="flip-inner">
+                <div class="flip-face degrade">
+                    <span class="text-5xl">🗡️</span>
+                    <span class="titre text-4xl mt-2">Kiba</span>
+                    <span class="text-sm opacity-80 mt-1">Clique pour retourner</span>
+                </div>
+                <div class="flip-face flip-dos">
+                    <span class="text-2xl mb-2">Kiba</span>
+                    <span class="text-gray-300">Le chevalier du groupe. Il crée des épées démoniaques.</span>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="text-lg space-y-6 text-gray-200 leading-relaxed text-center">
-        <p>
-            High School DxD suit Issei Hyoudou, un lycéen tué et ressuscité par la démone Rias Gremory.
-        </p>
-        <p>
-            Il découvre un monde rempli de démons et d’anges, développe ses pouvoirs et protège ses amis.
-        </p>
-        <p>
-            Une aventure fantastique mêlant action, comédie et combats surnaturels.
-        </p>
+    <!-- MON AVIS : à écrire par toi, Jalil ! -->
+    <h2 class="titre text-5xl texte-degrade text-center mt-20 mb-8 apparait">Mon avis</h2>
+    <div class="bg-gray-800 rounded-2xl p-6 text-lg text-gray-200 max-w-3xl mx-auto apparait">
+        <p>Écris ici ce que tu penses de High School DxD : ton moment préféré, ton perso préféré, pourquoi tu le conseilles…</p>
     </div>
 
-    <a href="index.html"
-       class="mt-12 bg-pink-500 hover:bg-pink-600 px-6 py-3 rounded-xl text-lg transition">
-       ← Retour
-    </a>
+    <!-- BOUTON RETOUR -->
+    <div class="text-center">
+        <a href="index.html"
+           class="inline-block mt-16 bg-pink-500 hover:bg-pink-600 px-6 py-3 rounded-xl text-lg transition">
+           ← Retour
+        </a>
+    </div>
 
 </main>
 
 <footer class="mt-auto bg-black text-center py-4 text-lg">
-    © 2026 Mon Site Manga
+    Mon Site Manga 2027
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

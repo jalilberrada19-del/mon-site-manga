@@ -3,109 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naruto</title>
+<title>Naruto · Meilleurs Mangas 2027</title>
 
 <!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- Alpine -->
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<!-- Google Fonts : Lilita One (texte) + Reggae One (grands titres) -->
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Reggae+One&display=swap" rel="stylesheet">
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<!-- Mon style -->
+<link rel="stylesheet" href="style.css">
 
+<!-- Les couleurs de cette page -->
 <style>
-body { font-family: 'Lilita One', cursive; }
-
-.tilt-card { perspective: 1200px; }
-
-.card-inner {
-    transition: transform 0.2s ease;
-    transform-style: preserve-3d;
-    position: relative;
-}
-
-.holo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 1rem;
-    background: linear-gradient(
-        120deg,
-        rgba(255,255,255,0.4),
-        rgba(255,0,255,0.2),
-        rgba(0,255,255,0.2),
-        rgba(255,255,0,0.2)
-    );
-    mix-blend-mode: screen;
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-.card-glow {
-    box-shadow: 0 0 20px rgba(255,150,0,0.4),
-                0 0 40px rgba(255,200,0,0.3);
-}
+:root { --c1: #f97316; --c2: #facc15; }
 </style>
 </head>
 
 <body class="flex flex-col min-h-screen bg-gray-900 text-white">
 
-<header class="bg-gradient-to-r from-orange-500 to-yellow-500 text-center py-6 text-3xl">
-    Naruto
+<header class="bg-gradient-to-r from-orange-500 to-yellow-500 text-center py-6">
+    <span class="titre text-5xl">Naruto</span>
 </header>
 
-<main class="flex flex-col items-center px-6 py-12 max-w-4xl mx-auto">
+<main class="w-full max-w-5xl mx-auto px-6 py-12">
 
-    <!-- IMAGE ANIMÉE -->
-    <div class="tilt-card w-96 mb-12"
-         x-data
-         @mousemove="
-            const rect = $el.getBoundingClientRect();
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-            const rotateX = ((y / rect.height) - 0.5) * 25;
-            const rotateY = ((x / rect.width) - 0.5) * -25;
-            $el.querySelector('.card-inner').style.transform =
-            `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
-         "
-         @mouseleave="$el.querySelector('.card-inner').style.transform =
-            'rotateX(0deg) rotateY(0deg) scale(1)'">
+    <!-- IMAGE + INFOS -->
+    <section class="grid md:grid-cols-2 gap-12 items-center apparait">
 
-        <div class="card-inner card-glow rounded-2xl relative">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvG3d0JmENc0k7dpI2jPeCk9PD45TvEXhRFggfTivDqjSX2kRygIkhLFCj_zOe3qFpgBuxXJyVgBLW7JPPIxIeKsCjvu3IYDISF9qGyGQ&s=10"
-                 class="rounded-2xl w-full">
-            <div class="holo absolute inset-0 rounded-2xl"></div>
+        <div class="tilt-card w-full max-w-md mx-auto">
+            <div class="card-inner card-glow rounded-2xl relative">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvG3d0JmENc0k7dpI2jPeCk9PD45TvEXhRFggfTivDqjSX2kRygIkhLFCj_zOe3qFpgBuxXJyVgBLW7JPPIxIeKsCjvu3IYDISF9qGyGQ&s=10"
+                     alt="Naruto" class="rounded-2xl w-full">
+                <div class="holo absolute inset-0 rounded-2xl"></div>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-2xl p-6 text-lg space-y-3">
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Auteur</span><span class="text-right">Masashi Kishimoto</span>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Début</span><span class="text-right">1999</span>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Tomes</span><span class="text-right">72 (terminé en 2014)</span>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-gray-700 pb-2">
+                <span class="text-gray-400">Genre</span><span class="text-right">Action, aventure, ninjas</span>
+            </div>
+
+            <!-- Étoiles pour noter -->
+            <div class="notation pt-3 text-center" data-manga="naruto">
+                <div>
+                    <button class="etoile">★</button><button class="etoile">★</button><button class="etoile">★</button><button class="etoile">★</button><button class="etoile">★</button>
+                </div>
+                <p class="message-note text-gray-400 mt-1"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- L'HISTOIRE -->
+    <h2 class="titre text-5xl texte-degrade text-center mt-20 mb-8 apparait">L'histoire</h2>
+    <div class="text-lg space-y-6 text-gray-200 leading-relaxed max-w-3xl mx-auto apparait">
+        <p>Naruto Uzumaki a 12 ans. Il est bruyant, il fait des blagues à tout le monde, et presque tout son village l'évite. La raison : on a enfermé en lui Kyûbi, le renard à neuf queues qui a failli détruire Konoha.</p>
+        <p>Lui, il s'en fiche. Son but, c'est de devenir Hokage, le chef du village, pour que tout le monde le respecte enfin. Avec Sasuke et Sakura, il rejoint l'équipe 7 de Kakashi et enchaîne les missions.</p>
+        <p>Plus l'histoire avance, plus ça devient sérieux : l'Akatsuki, la grande guerre des ninjas, et surtout la rivalité avec Sasuke, qui quitte le village pour devenir plus fort.</p>
+    </div>
+
+    <!-- LES PERSOS -->
+    <h2 class="titre text-5xl texte-degrade text-center mt-20 mb-8 apparait">Les persos</h2>
+    <div class="grid sm:grid-cols-3 gap-6">
+        <div class="flip apparait">
+            <div class="flip-inner">
+                <div class="flip-face degrade">
+                    <span class="text-5xl">🍥</span>
+                    <span class="titre text-4xl mt-2">Naruto</span>
+                    <span class="text-sm opacity-80 mt-1">Clique pour retourner</span>
+                </div>
+                <div class="flip-face flip-dos">
+                    <span class="text-2xl mb-2">Naruto</span>
+                    <span class="text-gray-300">Il ne lâche jamais rien. Sa technique préférée : le multiclonage.</span>
+                </div>
+            </div>
+        </div>
+        <div class="flip apparait">
+            <div class="flip-inner">
+                <div class="flip-face degrade">
+                    <span class="text-5xl">⚡</span>
+                    <span class="titre text-4xl mt-2">Sasuke</span>
+                    <span class="text-sm opacity-80 mt-1">Clique pour retourner</span>
+                </div>
+                <div class="flip-face flip-dos">
+                    <span class="text-2xl mb-2">Sasuke</span>
+                    <span class="text-gray-300">Le dernier du clan Uchiwa. Il veut se venger de son grand frère Itachi.</span>
+                </div>
+            </div>
+        </div>
+        <div class="flip apparait">
+            <div class="flip-inner">
+                <div class="flip-face degrade">
+                    <span class="text-5xl">📖</span>
+                    <span class="titre text-4xl mt-2">Kakashi</span>
+                    <span class="text-sm opacity-80 mt-1">Clique pour retourner</span>
+                </div>
+                <div class="flip-face flip-dos">
+                    <span class="text-2xl mb-2">Kakashi</span>
+                    <span class="text-gray-300">Le prof de l'équipe 7. Toujours en retard, toujours le nez dans son livre.</span>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- TEXTE -->
-    <div class="text-lg space-y-6 text-gray-200 leading-relaxed text-center">
-        <p>
-            Naruto Uzumaki est un jeune ninja rejeté par son village car il porte en lui Kyûbi,
-            le démon renard à neuf queues.
-        </p>
-        <p>
-            Son rêve est de devenir Hokage et d’être reconnu par tous.
-            Grâce à sa détermination, il devient de plus en plus puissant.
-        </p>
-        <p>
-            L’histoire parle d’amitié, de dépassement de soi
-            et de combats épiques dans le monde des ninjas.
-        </p>
+    <!-- MON AVIS : à écrire par toi, Jalil ! -->
+    <h2 class="titre text-5xl texte-degrade text-center mt-20 mb-8 apparait">Mon avis</h2>
+    <div class="bg-gray-800 rounded-2xl p-6 text-lg text-gray-200 max-w-3xl mx-auto apparait">
+        <p>Écris ici ce que tu penses de Naruto : ton moment préféré, ton perso préféré, pourquoi tu le conseilles…</p>
     </div>
 
     <!-- BOUTON RETOUR -->
-    <a href="index.html"
-       class="mt-12 bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-xl text-lg transition">
-       ← Retour
-    </a>
+    <div class="text-center">
+        <a href="index.html"
+           class="inline-block mt-16 bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-xl text-lg transition">
+           ← Retour
+        </a>
+    </div>
 
 </main>
 
 <footer class="mt-auto bg-black text-center py-4 text-lg">
-    © 2026 Mon Site Manga
+    Mon Site Manga 2027
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,142 @@
+/* ============================================
+   STYLE COMMUN À TOUTES LES PAGES
+   Les couleurs --c1 et --c2 changent sur chaque page
+   ============================================ */
+
+:root {
+    --c1: #ef4444;   /* couleur 1 */
+    --c2: #ec4899;   /* couleur 2 */
+}
+
+/* Police manga Reggae One partout sur le site */
+body { font-family: 'Reggae One', 'Lilita One', cursive; }
+
+/* Les grands titres */
+.titre {
+    font-family: 'Reggae One', cursive;
+    letter-spacing: 1px;
+}
+
+.degrade {
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+}
+
+.texte-degrade {
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Cartes qui penchent en 3D ---------- */
+.tilt-card { perspective: 1200px; }
+
+.card-inner {
+    transition: transform 0.2s ease;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.holo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.4) 0%,
+        rgba(255,0,255,0.2) 25%,
+        rgba(0,255,255,0.2) 50%,
+        rgba(255,255,0,0.2) 75%,
+        rgba(255,255,255,0.4) 100%
+    );
+    mix-blend-mode: screen;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.card-glow {
+    box-shadow: 0 0 25px -5px var(--c1),
+                0 0 50px -10px var(--c2);
+    transition: box-shadow 0.3s ease;
+}
+
+.card-glow:hover {
+    box-shadow: 0 0 35px 0 var(--c1),
+                0 0 70px 0 var(--c2);
+}
+
+/* Couleur de chaque carte sur la page d'accueil */
+.naruto      { --c1: #f97316; --c2: #facc15; }
+.aot         { --c1: #22c55e; --c2: #14b8a6; }
+.onepiece    { --c1: #ef4444; --c2: #3b82f6; }
+.dxd         { --c1: #ef4444; --c2: #ec4899; }
+.demonslayer { --c1: #a855f7; --c2: #ec4899; }
+
+/* ---------- Apparition quand on descend ---------- */
+.apparait {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.apparait.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Cartes persos qui se retournent ---------- */
+.flip {
+    perspective: 1000px;
+    height: 200px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: relative;
+    height: 100%;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.flip.retourne .flip-inner { transform: rotateY(180deg); }
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.flip-dos {
+    transform: rotateY(180deg);
+    background: #1f2937;
+    border: 2px solid var(--c1);
+}
+
+/* ---------- Étoiles pour noter ---------- */
+.etoile {
+    cursor: pointer;
+    font-size: 2.2rem;
+    color: #3f4458;
+    transition: transform 0.15s, color 0.15s;
+    background: none;
+    border: none;
+    line-height: 1;
+}
+
+.etoile:hover { transform: scale(1.25); }
+.etoile.allumee { color: #facc15; text-shadow: 0 0 12px #facc15; }
+
+/* Si la personne a demandé moins d'animations sur son appareil */
+@media (prefers-reduced-motion: reduce) {
+    .apparait { opacity: 1; transform: none; transition: none; }
+    .flip-inner, .card-inner { transition: none; }
+}
